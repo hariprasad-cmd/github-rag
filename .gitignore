@@ -1,0 +1,7 @@
+.venv/
+.env
+repos/
+index_cache/
+__pycache__/
+.pytest_cache/
+hello.py

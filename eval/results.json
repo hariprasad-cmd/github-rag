@@ -1,0 +1,166 @@
+{
+  "repos": [
+    {
+      "repo": "pallets/itsdangerous",
+      "chunks": 130,
+      "cached": true,
+      "seconds": 0.1
+    },
+    {
+      "repo": "pallets/markupsafe",
+      "chunks": 99,
+      "cached": true,
+      "seconds": 0.1
+    },
+    {
+      "repo": "pallets/click",
+      "chunks": 1655,
+      "cached": true,
+      "seconds": 0.1
+    }
+  ],
+  "k": 6,
+  "counts": {
+    "natural": 32,
+    "identifier": 15,
+    "off_topic": 12,
+    "cross_repo": 6
+  },
+  "modes": {
+    "Keyword only (TF-IDF)": {
+      "natural": {
+        "recall": 0.875,
+        "mrr": 0.7302083333333333
+      },
+      "identifier": {
+        "recall": 1.0,
+        "mrr": 0.8333333333333334
+      },
+      "all": {
+        "recall": 0.9148936170212766,
+        "mrr": 0.7631205673758865
+      }
+    },
+    "Meaning only (MiniLM)": {
+      "natural": {
+        "recall": 1.0,
+        "mrr": 0.8239583333333333
+      },
+      "identifier": {
+        "recall": 1.0,
+        "mrr": 0.8111111111111111
+      },
+      "all": {
+        "recall": 1.0,
+        "mrr": 0.8198581560283688
+      }
+    },
+    "Hybrid (weight 0.6)": {
+      "natural": {
+        "recall": 0.96875,
+        "mrr": 0.8091517857142857
+      },
+      "identifier": {
+        "recall": 1.0,
+        "mrr": 0.8222222222222222
+      },
+      "all": {
+        "recall": 0.9787234042553191,
+        "mrr": 0.813323201621074
+      }
+    }
+  },
+  "sweep": {
+    "0.0": {
+      "recall": 0.9148936170212766,
+      "mrr": 0.7631205673758865
+    },
+    "0.2": {
+      "recall": 0.9361702127659575,
+      "mrr": 0.7725430597771024
+    },
+    "0.4": {
+      "recall": 0.9574468085106383,
+      "mrr": 0.8299898682877406
+    },
+    "0.5": {
+      "recall": 0.9787234042553191,
+      "mrr": 0.8127659574468085
+    },
+    "0.6": {
+      "recall": 0.9787234042553191,
+      "mrr": 0.813323201621074
+    },
+    "0.7": {
+      "recall": 1.0,
+      "mrr": 0.8226950354609929
+    },
+    "0.8": {
+      "recall": 1.0,
+      "mrr": 0.8120567375886525
+    },
+    "1.0": {
+      "recall": 1.0,
+      "mrr": 0.8198581560283688
+    }
+  },
+  "gating": {
+    "threshold": 0.28,
+    "off_topic_rejected": 1.0,
+    "on_topic_falsely_rejected": 0.0,
+    "end_to_end_recall": 0.9787234042553191,
+    "on_topic_min_score": 0.30286783032969594,
+    "off_topic_max_score": 0.25089937780974586,
+    "median_search_ms": 13.327000000572298
+  },
+  "cross_repo": {
+    "rows": [
+      {
+        "q": "How do itsdangerous and click each use exceptions to report errors?",
+        "naive_minority": 1,
+        "rr_minority": 2,
+        "naive_covered": true,
+        "rr_covered": true
+      },
+      {
+        "q": "Compare how markupsafe escapes text with how itsdangerous encodes signatures.",
+        "naive_minority": 0,
+        "rr_minority": 3,
+        "naive_covered": false,
+        "rr_covered": true
+      },
+      {
+        "q": "What text formatting helpers do markupsafe and click provide?",
+        "naive_minority": 3,
+        "rr_minority": 3,
+        "naive_covered": true,
+        "rr_covered": true
+      },
+      {
+        "q": "How do markupsafe and click deal with strings and special characters?",
+        "naive_minority": 1,
+        "rr_minority": 3,
+        "naive_covered": true,
+        "rr_covered": true
+      },
+      {
+        "q": "How do itsdangerous and markupsafe convert data to safe strings?",
+        "naive_minority": 2,
+        "rr_minority": 3,
+        "naive_covered": true,
+        "rr_covered": true
+      },
+      {
+        "q": "Which parts of click and itsdangerous deal with time or timestamps?",
+        "naive_minority": 1,
+        "rr_minority": 0,
+        "naive_covered": true,
+        "rr_covered": false
+      }
+    ],
+    "naive_avg_minority": 1.3333333333333333,
+    "rr_avg_minority": 2.3333333333333335,
+    "naive_covered": 0.8333333333333334,
+    "rr_covered": 0.8333333333333334
+  }
+}
