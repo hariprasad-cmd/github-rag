@@ -2,8 +2,6 @@
 
 Ask questions about up to **five GitHub repositories** and get answers that cite the exact files and line ranges they came from.
 
-**Live demo (AWS EC2):** https://githubrag.43-204-233-127.sslip.io (read-only, rate-limited, pre-indexed repos)
-
 Retrieval is **hybrid**: a code-aware TF-IDF keyword index plus MiniLM sentence embeddings. Results are **balanced across repos** with round-robin, **gated by a relevance threshold** (off-topic questions return `NOT_FOUND` before any LLM call), and answered by an LLM via **OpenRouter** with an **adaptive answer-token budget**.
 
 ```
@@ -87,8 +85,8 @@ See **[LEARN.md](LEARN.md)** for a beginner-friendly walkthrough of how every pa
 
 ## Deployment
 
-The public demo runs on one AWS EC2 free-tier instance (`t2.micro`, 1 GB RAM + swap) as a Docker container behind
-Caddy, which provides automatic HTTPS. `DEMO_MODE=1` pre-indexes a fixed set of repos at startup (index shipped in the
+The demo was deployed on a single AWS EC2 `t2.micro` (1 GB RAM + swap) as a Docker container behind
+Caddy for automatic HTTPS, and is not currently hosted. You can run it locally with Docker (below). `DEMO_MODE=1` pre-indexes a fixed set of repos at startup (index shipped in the
 image, so no heavy embedding on the small server), disables `/api/index`, and rate-limits questions per visitor and per
 day to protect the free LLM quota. If the LLM is unavailable, answers degrade to the cited sources with a friendly note.
 
